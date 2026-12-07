@@ -1548,73 +1548,79 @@ const SurveyList = (props) => {
                                     </div>
                                   </div>
                                 </Tab>
-    {!(
-    localStorage.getItem("user_id") === "HPW6EwQy6v8VrfnMsjz8tg=="
-  ) && (
-    <>
-        <Tab
-                                  eventKey="sublinks"
-                                  title="Sublinks"
-                                  className="change-tab flex-column justify-content-between"
-                                >
-                                  <div className="survey_tabs_data">
-                                    {apiStatus &&
+                                {!(
+                                  localStorage.getItem("user_id") ===
+                                  "HPW6EwQy6v8VrfnMsjz8tg=="
+                                ) && (
+                                  <Tab
+                                    eventKey="sublinks"
+                                    title="Sublinks"
+                                    className="change-tab flex-column justify-content-between"
+                                  >
+                                    <div className="survey_tabs_data">
+                                      {apiStatus &&
                                       sectionLoaderIndex ==
-                                      data?.survey_id ? (
-                                      <div
-                                        className="load_more"
-                                        style={{
-                                          margin: "10 auto",
-                                          justifyContent: "center",
-                                          display: "flex",
-                                          height: 148,
-                                        }}
-                                      >
-                                        <Spinner
-                                          color="#53aff4"
-                                          size={32}
-                                          speed={1}
-                                          animating={true}
-                                        />
-                                      </div>
-                                    ) : (
-                                      <>
-                                        <SublinkHandler
-                                          handleCopy={handleCopy}
-                                          setDownloadLink={setDownloadLink}
-                                          sublinkoptions={sublinkoptions}
-                                          allSublinks={data.subLinkData}
-                                          survey_id={data.survey_id}
-                                        />
-
-                                        <div className="mailbox-buttons justify-content-end">
-                                          {!(editSurvey || deletestatus) && (<div className="send_new">
-                                            <Button
-                                              className={data?.is_draft === 0 || data?.is_draft == "2" ? "btn-bordered send-new disabled" : "btn-bordered send-new"}
-                                              onClick={() => {
-                                                navigate(
-                                                  "/survey/survey-sublink-new",
-                                                  {
-                                                    state: {
-                                                      survey_id:
-                                                        data.survey_id,
-                                                    },
-                                                  }
-                                                );
-                                              }}
-                                            >
-                                              New Sublink
-                                            </Button>
-                                          </div>)}
-
+                                        data?.survey_id ? (
+                                        <div
+                                          className="load_more"
+                                          style={{
+                                            margin: "10 auto",
+                                            justifyContent: "center",
+                                            display: "flex",
+                                            height: 148,
+                                          }}
+                                        >
+                                          <Spinner
+                                            color="#53aff4"
+                                            size={32}
+                                            speed={1}
+                                            animating={true}
+                                          />
                                         </div>
-                                      </>
-                                    )}
-                                  </div>
-                                </Tab>
-                                  </>
-  )
-}
+                                      ) : (
+                                        <>
+                                          <SublinkHandler
+                                            handleCopy={handleCopy}
+                                            setDownloadLink={setDownloadLink}
+                                            sublinkoptions={sublinkoptions}
+                                            allSublinks={data.subLinkData}
+                                            survey_id={data.survey_id}
+                                          />
+
+                                          <div className="mailbox-buttons justify-content-end">
+                                            {!(
+                                              editSurvey || deletestatus
+                                            ) && (
+                                              <div className="send_new">
+                                                <Button
+                                                  className={
+                                                    data?.is_draft === 0 ||
+                                                    data?.is_draft == "2"
+                                                      ? "btn-bordered send-new disabled"
+                                                      : "btn-bordered send-new"
+                                                  }
+                                                  onClick={() => {
+                                                    navigate(
+                                                      "/survey/survey-sublink-new",
+                                                      {
+                                                        state: {
+                                                          survey_id:
+                                                            data.survey_id,
+                                                        },
+                                                      }
+                                                    );
+                                                  }}
+                                                >
+                                                  New Sublink
+                                                </Button>
+                                              </div>
+                                            )}
+                                          </div>
+                                        </>
+                                      )}
+                                    </div>
+                                  </Tab>
+                                )}
 
                                 <Tab eventKey="setting" title="Setting">
                                   <div className="survey_tabs_data survey-setting">

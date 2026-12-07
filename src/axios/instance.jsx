@@ -49,7 +49,9 @@ instanceAxios.interceptors.response.use(
         toast.warning(err?.response.data.message)
         break;
       default:
-        toast.error(err?.response.data.message)
+        if (err?.response?.data?.message) {
+          toast.error(err.response.data.message);
+        }
         break;
     }
     return Promise.reject(err);

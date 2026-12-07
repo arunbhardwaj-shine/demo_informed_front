@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { OverlayTrigger, Tooltip } from "react-bootstrap";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
-import { ENDPOINT } from "../../axios/apiConfig";
+import { ENDPOINT, ONESOURCE_API } from "../../axios/apiConfig";
 import { getDataRd } from "../../axios/apiInstanceHelper";
 import { loader } from "../../loader";
 
@@ -91,7 +91,7 @@ const entering = (e) => {
 
   const getPieChartData = async () => {
     try {
-      const result = await getDataRd("https://onesource.informed.pro/api/demo/v2/find-irt-count");
+      const result = await getDataRd(`${ONESOURCE_API}/api/demo/v2/find-irt-count`);
       setPieData({
         completed: result?.data?.data?.completed,
         notcompleted: result?.data?.data?.notcompleted,

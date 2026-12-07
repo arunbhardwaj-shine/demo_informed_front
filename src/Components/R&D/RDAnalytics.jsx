@@ -14,7 +14,7 @@ import {
 } from "react-bootstrap";
 import { useLocation } from "react-router-dom";
 import * as XLSX from "xlsx";
-import { ENDPOINT } from "../../axios/apiConfig";
+import { ENDPOINT, ONESOURCE_API } from "../../axios/apiConfig";
 import { getDataRd, postData } from "../../axios/apiInstanceHelper";
 import { loader } from "../../loader";
 import IndividualCompletion from "./IndividualCompletion";
@@ -171,7 +171,7 @@ const RDAnalytics = () => {
         !isContentSiteAccordionOpen[pdf_id] ||
         isContentSiteAccordionOpen[pdf_id] == undefined
       ) {
-        const result = await postData("https://onesource.informed.pro/api/demo/most-popular-content_site_wise", {
+        const result = await postData(`${ONESOURCE_API}/api/demo/most-popular-content_site_wise`, {
           pdf_id: pdf_id,
           created_by: createdBy
         });
@@ -419,7 +419,7 @@ const RDAnalytics = () => {
       if (!siteCompletionTableData) {
  
       //  const result = await getDataRd(`${ENDPOINT.SITE_REGISTRATION_LIST_V2}`);
-      const result = await postData("https://onesource.informed.pro/api/demo/v2/site-registration-list", { created_by: createdBy });
+      const result = await postData(`${ONESOURCE_API}/api/demo/v2/site-registration-list`, { created_by: createdBy });
          
         setSiteCompletionTableData(result?.data?.data);
 
@@ -454,7 +454,7 @@ const RDAnalytics = () => {
 
       setIsContentSiteAccordionOpen([]);
       setIsContentPageAccordionOpen([]);
-      const result = await postData("https://onesource.informed.pro/api/demo/most-popular-content-dropdown", { created_by: createdBy });
+      const result = await postData(`${ONESOURCE_API}/api/demo/most-popular-content-dropdown`, { created_by: createdBy });
       const data = result?.data?.data;
       setMostPopularContentData(data.pdf_data);
       setTimeout(() => {
