@@ -14,8 +14,8 @@ import {
 } from "react-bootstrap";
 import { useLocation } from "react-router-dom";
 import * as XLSX from "xlsx";
-import { ENDPOINT, ONESOURCE_API } from "../../axios/apiConfig";
-import { getDataRd, postData } from "../../axios/apiInstanceHelper";
+import { CRON_API_BASE, ENDPOINT, ONESOURCE_PROXY_API } from "../../axios/apiConfig";
+import { postData } from "../../axios/apiHelper";
 import { loader } from "../../loader";
 import IndividualCompletion from "./IndividualCompletion";
 import PopularContent from "./PopularContent";
@@ -171,7 +171,7 @@ const RDAnalytics = () => {
         !isContentSiteAccordionOpen[pdf_id] ||
         isContentSiteAccordionOpen[pdf_id] == undefined
       ) {
-        const result = await postData(`${ONESOURCE_API}/api/demo/most-popular-content_site_wise`, {
+        const result = await postData(`${ONESOURCE_PROXY_API}/most-popular-content_site_wise`, {
           pdf_id: pdf_id,
           created_by: createdBy
         });
@@ -315,7 +315,7 @@ const RDAnalytics = () => {
         let body = {
           user_id: createdBy
         }
-        const response = await postData("https://webinar.docintel.app/demoapi/cron_Setup/public/api/distributes/filters_list", body)
+        const response = await postData(`${CRON_API_BASE}/distributes/filters_list`, body)
 
         const site_number = response?.data?.response?.data?.site_number
         setFilterData((prevData) => {
@@ -419,7 +419,7 @@ const RDAnalytics = () => {
       if (!siteCompletionTableData) {
  
       //  const result = await getDataRd(`${ENDPOINT.SITE_REGISTRATION_LIST_V2}`);
-      const result = await postData(`${ONESOURCE_API}/api/demo/v2/site-registration-list`, { created_by: createdBy });
+      const result = await postData(`${ONESOURCE_PROXY_API}/v2/site-registration-list`, { created_by: createdBy });
          
         setSiteCompletionTableData(result?.data?.data);
 
@@ -454,7 +454,7 @@ const RDAnalytics = () => {
 
       setIsContentSiteAccordionOpen([]);
       setIsContentPageAccordionOpen([]);
-      const result = await postData(`${ONESOURCE_API}/api/demo/most-popular-content-dropdown`, { created_by: createdBy });
+      const result = await postData(`${ONESOURCE_PROXY_API}/most-popular-content-dropdown`, { created_by: createdBy });
       const data = result?.data?.data;
       setMostPopularContentData(data.pdf_data);
       setTimeout(() => {
@@ -866,7 +866,7 @@ const RDAnalytics = () => {
   const allEngagement = async () => {
     try {
       loader("show");
-      const response = await axios.get(`https://webinar.docintel.app/demoapi/cron_Setup/public/api/analytics/rd_all_site_engagement?uid=${accountMapping[localStorage.getItem("user_id")] ||  2147501188}`, {
+      const response = await axios.get(`${CRON_API_BASE}/analytics/rd_all_site_engagement?uid=${accountMapping[localStorage.getItem("user_id")] ||  2147501188}`, {
         responseType: 'blob',
       });
       // Create a blob and download the file

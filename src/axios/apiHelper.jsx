@@ -3,8 +3,8 @@ import axios from "./index";
 export const postData = (end_point, data) => {
   return axios.post(end_point, data);
 };
-export const getData = (end_point) => {
-  return axios.get(end_point);
+export const getData = (end_point, config) => {
+  return axios.get(end_point, config);
 };
 
 export const postFormData = (end_point, data, config) => {

@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import Header from "./HeaderComponent/Header";
 import { getDataRd, postData } from "../../axios/apiInstanceHelper";
-import { ENDPOINT } from "../../axios/apiConfig";
+import { CRON_API_BASE, ENDPOINT } from "../../axios/apiConfig";
 import {
   Accordion,
   Button,
@@ -212,7 +212,7 @@ const SetLayoutNew = () => {
         let body = {
           user_id: createdBy
         }
-        const response = await postData("https://webinar.docintel.app/demoapi/cron_Setup/public/api/distributes/filters_list", body)
+        const response = await postData(`${CRON_API_BASE}/distributes/filters_list`, body)
 
         const site_number = response?.data?.response?.data?.site_number
         setFilterData((prevData) => {

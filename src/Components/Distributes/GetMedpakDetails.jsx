@@ -6,6 +6,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 
 import "@inovua/reactdatagrid-community/index.css";
+import { CRON_API_BASE } from "../../axios/apiConfig";
 
 
 const GetMedpakDetails = () => {
@@ -36,7 +37,6 @@ const GetMedpakDetails = () => {
     }, []);
 
     const getCampaignReaderDetails = async (flag = 0) => {
-        axios.defaults.baseURL = process.env.REACT_APP_API_KEY;
         const body = {
             user_id: localStorage.getItem("user_id"),
             distribute_id: distribute_id,
@@ -44,7 +44,7 @@ const GetMedpakDetails = () => {
         };
         loader("show");
         await axios
-            .post(`distributes/get_campaign_readers_details`, body)
+            .post(`${CRON_API_BASE}/distributes/get_campaign_readers_details`, body)
             .then((res) => {
                 // console.log(res.data.response.data.readers,'===>reminder')
                 if (res.data.status_code == 200) {

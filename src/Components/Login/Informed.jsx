@@ -80,6 +80,9 @@ const Informed = () => {
         localStorage.setItem("webinar_flag", res?.data?.data?.webinar_flag);
         localStorage.setItem("name", res?.data?.data?.name);
         localStorage.setItem("decrypted_token", res?.data?.data?.jwtToken);
+        if (res?.data?.data?.analytics_access_token) {
+          localStorage.setItem("analytics_access_token", res.data.data.analytics_access_token);
+        }
         loader("hide");
         if (res?.data?.data?.loginCounter == 0) {
           navigate("/change-password");

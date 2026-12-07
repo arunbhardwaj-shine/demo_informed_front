@@ -4,8 +4,8 @@ import React, { useEffect, useState } from "react";
 import { OverlayTrigger, Tooltip } from "react-bootstrap";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
-import { ENDPOINT, ONESOURCE_API } from "../../axios/apiConfig";
-import { postData } from "../../axios/apiInstanceHelper";
+import { ENDPOINT, ONESOURCE_PROXY_API } from "../../axios/apiConfig";
+import { postData } from "../../axios/apiHelper";
 import { loader } from "../../loader";
 
 const PopularContent = ({ mostPopularContentFn, createdBy, refreshTick = 0 }) => {
@@ -98,7 +98,7 @@ const PopularContent = ({ mostPopularContentFn, createdBy, refreshTick = 0 }) =>
 
   const getMostPopularData = async () => {
     try {
-      const result = await postData(`${ONESOURCE_API}/api/demo/most-popular-content`,{created_by:createdBy});
+      const result = await postData(`${ONESOURCE_PROXY_API}/most-popular-content`,{created_by:createdBy});
       const data = result?.data?.data;
 
     

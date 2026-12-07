@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { Accordion, Button, Table } from "react-bootstrap";
-import { postData } from "../../axios/apiInstanceHelper";
-import { ENDPOINT } from "../../axios/apiConfig";
+import { postData } from "../../axios/apiHelper";
+import { CRON_API_BASE, ENDPOINT, ONESOURCE_PROXY_API } from "../../axios/apiConfig";
 import { loader } from "../../loader";
 
 const defaultPdfRole = {
@@ -57,7 +57,7 @@ const TrialCompletionTable = ({
           user_id: createdBy,
         };
         const response = await postData(
-          "https://webinar.docintel.app/demoapi/cron_Setup/public/api/distributes/filters_list",
+          `${CRON_API_BASE}/distributes/filters_list`,
           body
         );
 
@@ -70,7 +70,7 @@ const TrialCompletionTable = ({
         });
       }
       const result = await postData(
-        "https://onesource.informed.pro/api/demo/v2/training-completion",
+        `${ONESOURCE_PROXY_API}/v2/training-completion`,
         {
           created_by: createdBy,
         }

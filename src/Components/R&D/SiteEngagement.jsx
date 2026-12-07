@@ -5,7 +5,7 @@ import { OverlayTrigger, Tooltip } from "react-bootstrap";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import { ENDPOINT } from "../../axios/apiConfig";
-import { getData } from "../../axios/apiInstanceHelper";
+import { getData } from "../../axios/apiHelper";
 import { loader } from "../../loader";
 
 const SiteEngagement = ({ siteEngagementfun, setRdSiteData }) => {
@@ -83,7 +83,9 @@ const SiteEngagement = ({ siteEngagementfun, setRdSiteData }) => {
 
   const getRdSiteChartData = async () => {
     try {
-      const result = await getData(`${ENDPOINT.RD_SITE_ENGAGEMENT}?uid=${accountMapping[localStorage.getItem("user_id")] || 2147501188}`);
+      const result = await getData(
+        `${ENDPOINT.RD_SITE_ENGAGEMENT}?uid=${accountMapping[localStorage.getItem("user_id")] || 2147501188}`
+      );
       const data = result?.data?.data;
       // setTotalRdSiteNumber(result?.data?.total_content);
       setTotalRdSiteNumber(result?.data?.engeged_users);
@@ -123,6 +125,8 @@ const SiteEngagement = ({ siteEngagementfun, setRdSiteData }) => {
       // loader("hide");
     } catch (err) {
       loader("hide");
+      setRdSiteData([]);
+      setTotalRdSiteNumber(0);
       console.log("--err", err);
     } finally {
       setIsHighlightNotLoaded(false);

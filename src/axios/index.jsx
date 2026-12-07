@@ -1,6 +1,7 @@
 import axios from "axios";
 import { toast } from "react-toastify";
 import { Navigate } from "react-router-dom";
+import { rewriteOnesourceRequest } from "../Auth/onesourceProxy";
 
 // For GET requests
 const requestHelper = axios.create({
@@ -20,6 +21,7 @@ const clearLocalStorageExcept = () => {
 
 requestHelper.interceptors.request.use(
   (req) => {
+    rewriteOnesourceRequest(req);
     req.timeout = 600000;
     const switch_account_detail=JSON.parse(localStorage.getItem("switch_account_detail"))
     const token=switch_account_detail &&switch_account_detail !=null && switch_account_detail!="undefined"

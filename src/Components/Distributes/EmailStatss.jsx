@@ -1,5 +1,6 @@
 import React, { useEffect, useState ,useRef} from "react";
 import axios from "axios";
+import { CRON_API_BASE } from "../../axios/apiConfig";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { connect } from "react-redux";
@@ -73,7 +74,7 @@ const EmailStats = (props) => {
     };
     loader("show");
     await axios
-      .post(`https://webinar.docintel.app/demoapi/cron_Setup/public/api/distributes/get_send_campaign_list_new`, body)
+      .post(`${CRON_API_BASE}/distributes/get_send_campaign_list_new`, body)
       .then((res) => {
         if (res.data.status_code == 200) {
           // console.log(res);
@@ -267,7 +268,7 @@ const EmailStats = (props) => {
         user_id: localStorage.getItem("user_id"),
       };
       await axios
-        .post(`https://webinar.docintel.app/demoapi/cron_Setup/public/api/emailapi/get_campaign_list_filter`, body)
+        .post(`${CRON_API_BASE}/emailapi/get_campaign_list_filter`, body)
         .then((res) => {
           setFilterData(res?.data?.response?.filter ? res?.data?.response?.filter : {});
 

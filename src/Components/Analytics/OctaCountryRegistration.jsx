@@ -1,5 +1,6 @@
 import worldMap from "@highcharts/map-collection/custom/world.geo.json";
 import axios from "axios";
+import { CRON_API_BASE } from "../../axios/apiConfig";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
 import proj4 from "proj4";
@@ -28,7 +29,7 @@ const OctaCountryRegestration = () => {
     try {
       axios
         .get(
-          "https://webinar.docintel.app/demoapi/cron_Setup/public/api/analytics/octalatch_country_stats"
+          `${CRON_API_BASE}/analytics/octalatch_country_stats`
         )
         .then((response) => {
           mapData.current = response.data || [];

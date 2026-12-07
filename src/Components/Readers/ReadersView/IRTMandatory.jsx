@@ -5,7 +5,6 @@ import { getData } from "../../../axios/apiHelper";
 import { HighchartsReact } from "highcharts-react-official";
 import Highcharts from "highcharts";
 import { loader } from "../../../loader";
-import { getDataRd } from "../../../axios/apiInstanceHelper";
 import { ENDPOINT } from "../../../axios/apiConfig";
 
 const IRTMandatory = ()  => {
@@ -82,17 +81,23 @@ const IRTMandatory = ()  => {
     const fetchPieChartData = async () => {
       try {
         // let response = await getDataRd(`${ENDPOINT.IRT_COUNT_BY_CATEGORY}`);
-        let response = await getDataRd("https://onesource.informed.pro/api/demo/irt-count-by-category");
+        // Trial-only scope: make the summary use the same registered/HCP
+        // population as the role detail page. Main Demo does not send this
+        // marker and therefore keeps the existing shared behavior.
+        let response = await getData("/onesource-api/api/irt-count-by-category?trial_role_scope=registered-hcp");
         
-        let result = response?.data?.data;
+        let result = response?.data?.data || {};
 
         let finalRoleData = {};  
 
 
         let sortedKeys = Object.keys(result);
 
-        // Always keep All Users first
-        sortedKeys = ["All Users", ...sortedKeys.filter(k => k !== "All Users")];
+        // Keep All Users first when the API provides it. Do not invent a role
+        // that is absent from the response.
+        if (sortedKeys.includes("All Users")) {
+          sortedKeys = ["All Users", ...sortedKeys.filter(k => k !== "All Users")];
+        }
 
         console.log("Keys", sortedKeys);
 
@@ -101,7 +106,7 @@ const IRTMandatory = ()  => {
           const roleInfo = result[roleKey];
           let pieChartData = [];
 
-          if (roleInfo?.all != 0) {
+          if ((roleInfo?.all ?? 0) !== 0) {
             pieChartData = [
               {
                 name: "",

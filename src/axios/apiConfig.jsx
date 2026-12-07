@@ -1,4 +1,19 @@
-export const ONESOURCE_API = "https://onesource.informed.pro";
+const DOCINTEL_API_BASE =
+  process.env.REACT_APP_DOCINTEL_API_BASE ||
+  "https://webinar.docintel.app/lmn/api";
+const DOCINTEL_ORIGIN =
+  process.env.REACT_APP_DOCINTEL_ORIGIN ||
+  "https://webinar.docintel.app";
+export const CRON_API_BASE =
+  process.env.REACT_APP_CRON_API_BASE ||
+  "https://webinar.docintel.app/demoapi/cron_Setup/public/api";
+export const ONESOURCE_API =
+  process.env.REACT_APP_ONESOURCE_API || "https://onesource.informed.pro";
+const BACKEND_API_BASE = (
+  process.env.REACT_APP_API_KEY_NEW_DESIGN || "http://localhost:3008"
+).replace(/\/$/, "");
+export const DOCINTEL_PROXY_API = `${BACKEND_API_BASE}/docintel/lmn/api`;
+export const ONESOURCE_PROXY_API = `${BACKEND_API_BASE}/onesource-api/api`;
 
 //const NEW_VERSION = "new-version";
 export const ENDPOINT = {
@@ -61,9 +76,9 @@ export const ENDPOINT = {
   READERANALYTICS: "/analytics/reader-analytics",
   SUBLINK_READER_ANALYTICS: "library/sublink-reader",
   OCTALATCH_TOTAL_HCP:
-    "https://webinar.docintel.app/lmn/api/analytics/octo_lach_stats",
+    `${DOCINTEL_API_BASE}/analytics/octo_lach_stats`,
   OCTALATCH_DELIVERY_REGISTRATION:
-    "https://webinar.docintel.app/lmn/api/analytics/octa_delivery_registration",
+    `${DOCINTEL_API_BASE}/analytics/octa_delivery_registration`,
 
   DELIVERYTRENDS: "analytics/trend",
   //CAMPAINGSTAT: "analytics/campaign-stats",
@@ -88,9 +103,9 @@ export const ENDPOINT = {
   DOWNLOADARTICLEREADERS: `/analytics/download-analytics`,
   DELETEREADER: `/reader/delete-reader`,
   LOGIN: `auth/login`,
-  FILTERLIST: `https://webinar.docintel.app/demoapi/cron_Setup/public/api/distributes/filters_list`,
+  FILTERLIST: `${CRON_API_BASE}/distributes/filters_list`,
   READERLISTING: "reader/get-trail",
-  REGISTERRD: `https://webinar.docintel.app/lmn/api/emailapi/RegisterRd`,
+  REGISTERRD: `${DOCINTEL_API_BASE}/emailapi/RegisterRd`,
   EDITSITE: "reader/trailId",
   ADDSITE: "reader/add-trail",
   UPDATESITE: "reader/edit-trail",
@@ -99,7 +114,7 @@ export const ENDPOINT = {
   READER_ADD_FEATURES: "/reader/add-features",
   SPCFILTERS: "library/spc-filter",
   CHANGE_PASSWORD: "auth/change-password",
-  INFORMED_USER_FORM: "https://webinar.docintel.app/lmn/contact_email",
+  INFORMED_USER_FORM: `${DOCINTEL_ORIGIN}/lmn/contact_email`,
   READER_REFRESH: "/reader/sync-reader",
   MARKETING_READER_REFRESH: "/reader/sync-marketing-reader",
   LIBRARY_CLONE_ARTICLE: "/library/clone-article",
@@ -108,23 +123,23 @@ export const ENDPOINT = {
   EVENT_ID: `/auth/event-data`,
   SESSION_LIST: `/auth/session-listing`,
 
-  SITEREGISTER: "/v2/site-registration",
+  SITEREGISTER: `${ONESOURCE_PROXY_API}/v2/site-registration`,
   // SITEREGISTER: "/site-registration",
-  SITEREGISTERSORT: "/v2/site-registration-sort",
+  SITEREGISTERSORT: `${ONESOURCE_PROXY_API}/v2/site-registration-sort`,
 
   IRT_COUNT_GRAPH: "/v2/find-irt-count",
   WEBINAR_QUESTION_LISTING: "/auth/webinar-question",
   WEBINAR_All_QUESTION_LISTING: "/auth/webinar-all-question",
   WEBINAR_QUESTION_ONLY: "/auth/webinar-question-only",
   // RD_SITE_ENGAGEMENT: "/rd_site_engagement",
-  RD_SITE_ENGAGEMENT:"https://webinar.docintel.app/demoapi/cron_Setup/public/api/analytics/rd_site_engagement",
+  RD_SITE_ENGAGEMENT:`${DOCINTEL_PROXY_API}/analytics/rd_site_engagement`,
   SITE_REGISTRATION_LIST: "/site-registration-list",
   SITE_REGISTRATION_LIST_V2: "v2/site-registration-list",
 
   INDIVIDUAL_TRAINING_COMPLETION: "/training-completion",
-  INDIVIDUAL_TRAINING_COMPLETION_V2: "/v2/training-completion",
-  TRAINING_COMPLETION_DROPDOWN: `${ONESOURCE_API}/api/demo/v2/training-completion-dropdown`,
-  TRAINING_COMPLETION_PAGE_CLICK: "/training-completion-page-click",
+  INDIVIDUAL_TRAINING_COMPLETION_V2: `${ONESOURCE_PROXY_API}/v2/training-completion`,
+  TRAINING_COMPLETION_DROPDOWN: `${ONESOURCE_PROXY_API}/v2/training-completion-dropdown`,
+  TRAINING_COMPLETION_PAGE_CLICK: `${ONESOURCE_PROXY_API}/training-completion-page-click`,
   MOST_POPULAR_CONTENT: "/most-popular-content",
   MOST_POPULAR_CONTENT_DROPDOWN: "/most-popular-content-dropdown",
   MOST_POPULAR_PAGE_CONTENT: "/most-popular-content_page_wise",
@@ -220,7 +235,7 @@ export const ENDPOINT = {
   GET_ALL_EVENT_LIST:"auth/get-all-event-list",
   ADD_COMMENT_TO_EVENT:"auth/add-comment-to-event",
   MANDATORY_READERS:"/reader/mandatory-readers",
-  GET_RD_MANDATORY_READERS:"https://webinar.docintel.app/demoapi/cron_Setup/public/api/distributes/get_rd_mandatory_readers",
+  GET_RD_MANDATORY_READERS:`${CRON_API_BASE}/distributes/get_rd_mandatory_readers`,
   EMAIL_COUNT_GRAPH: "/email-irt-count",
   IBU_USERS_LISTING:"/webinarEmail/ibu-users",
   OWN_USERS_LISTING:"/webinarEmail/own-internal-users",

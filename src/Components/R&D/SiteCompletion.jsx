@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import Highcharts from "highcharts";
 import HighchartsReact from "highcharts-react-official";
-import { getDataRd, postData } from "../../axios/apiInstanceHelper";
-import { ENDPOINT, ONESOURCE_API } from "../../axios/apiConfig";
+import { getData, postData } from "../../axios/apiHelper";
+import { ENDPOINT, ONESOURCE_PROXY_API } from "../../axios/apiConfig";
 import { OverlayTrigger, Tooltip } from "react-bootstrap";
 import { loader } from "../../loader";
 import Skeleton, { SkeletonTheme } from "react-loading-skeleton";
@@ -134,7 +134,7 @@ const SiteCompletion = ({ siteCompletionfn,createdBy }) => {
 
   const initialFun = async () => {
     try {
-      const result = await getDataRd(`${ONESOURCE_API}/api/demo/v2/site-registration`);
+      const result = await getData(`${ONESOURCE_PROXY_API}/v2/site-registration`);
       const data = result?.data?.data?.registered_irt;
       setTotalSiteNumber(result?.data?.total_sites);
 
